@@ -230,7 +230,7 @@
   var row = function (l, i) {
     var mi = current.mi ? '<em>' + (current.mi[i] < 1 ? 'Under 1 mile' : Math.round(current.mi[i]) + (Math.round(current.mi[i]) === 1 ? ' mile' : ' miles')) + '</em>' : '';
     return '<li data-site="' + i + '"' + (l.kd === 'l' ? '' : ' class="fac"') + '><button type="button" class="site-pick" data-site="' + i + '"><b><span class="nm">' + esc(nameOf(l)) + '</span>' + mi + '</b>' + (l.kd === 'l' ? (l.j ? '<span class="j">' + esc(l.j) + '</span>' : '') : '<span class="j">' + esc(l.type) + '</span>') + '<span>' + esc(l.a[0] || '') + '</span><span>' + esc(cityOf(l)) + '</span></button><span class="go">' +
-      (streetOf(l).length && !isPO(l) ? ib(dirUrl(l), 'dir', 'Directions') : '') + (l.t ? ib(telUrl(l.t), 'phone', 'Call') : '<span class="btn sm"></span>') + '</span></li>';
+      (streetOf(l).length && !isPO(l) ? ib(dirUrl(l), 'dir', 'Directions') : '<span class="btn sm"></span>') + (l.t ? ib(telUrl(l.t), 'phone', 'Call') : '<span class="btn sm"></span>') + (l.w ? ib(l.w, 'globe', 'Website') : '<span class="btn sm"></span>') + '</span></li>';
   };
   var render = function (u) {
     var towns = {}, first = 9999; u.sites.forEach(function (l) { towns[l.c] = 1; if (+l.yr < first) first = +l.yr; });
@@ -267,7 +267,7 @@
   var union = function (b, pts) { b = b.slice(); pts.forEach(function (p) { b = [Math.min(b[0], p[0]), Math.min(b[1], p[1]), Math.max(b[2], p[0]), Math.max(b[3], p[1])]; }); return b; };
   var select = function (code, then) {
     var p = PL[code]; if (!p) return;
-    if (BY[code].length) { show({ code: code, sites: BY[code], box: p.box, kick: 'Pacific Southwest Region', title: p.name, bar: p.name + ' · ' + count(BY[code]), listTitle: kLabel() + ' in ' + p.name, then: then }, code); return; }
+    if (BY[code].length) { show({ code: code, sites: BY[code], box: p.box, kick: 'Pacific Southwest Region', title: p.name, bar: p.name + ' · ' + count(BY[code]), listTitle: (KIND ? kLabel() : 'Everything') + ' in ' + p.name, then: then }, code); return; }
     // a place with no local of its own: the nearest ones
     var c = [(p.box[0] + p.box[2]) / 2, (p.box[1] + p.box[3]) / 2];
     var near = ALL.filter(fit).filter(function (l) { return l.st !== 'HI'; }).map(function (l) { return { l: l, d: Math.hypot(l.x - c[0], l.y - c[1]) }; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 6);

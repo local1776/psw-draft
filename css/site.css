@@ -598,3 +598,10 @@ a.step:hover h3{text-decoration:underline;text-decoration-color:var(--accent);te
 .office.flash{box-shadow:0 0 0 3px var(--accent);transition:box-shadow .3s}
 .fl-msg.ok{color:var(--kick)}
 .usmap .st-l.out{fill:var(--navy);font-size:14px;letter-spacing:.1em}
+/* the list under the map: two across, so a row's three buttons leave room for its words */
+.atlas-map .site-list ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.atlas-map .site-list ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .zm-bar{flex-wrap:wrap;row-gap:4px}
+  .legend{margin-left:0;flex-basis:100%;padding-left:13px}
+}
