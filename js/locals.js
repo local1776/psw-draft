@@ -14,7 +14,7 @@
   var fit = function (l) { return !KIND || (KIND === 'l' ? l.kd === 'l' : l.type === KIND); };
   var regroup = function () { DATA.places.forEach(function (p) { BY[p.code] = []; }); ALL.filter(fit).forEach(function (l) { BY[l.st].push(l); }); };
   regroup();
-  var nameOf = function (l) { return l.kd === 'l' ? 'Local ' + l.n : l.name; };
+  var nameOf = function (l) { return l.kd === 'l' ? 'Local ' + l.n + (l.nc ? ' (New Concept)' : '') : l.name; };
   var slug = function (t) { return t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
   var panel = document.getElementById('panel'), PANEL_START = panel.innerHTML, form = document.getElementById('fl'), flMsg = form.querySelector('.fl-msg');
   var svg = atlas.querySelector('svg.usmap'), pinsG = svg.querySelector('.pins'), card = atlas.querySelector('.site-card'), mapBox = atlas.querySelector('.map-box');
